@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+ 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e75491">
+<title>Preguntas Bíblicas</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f6b6d0;
+    min-height: 100vh;
+    padding: 12px;
+    color: #702343;
+}
+
+.app {
+    width: 100%;
+    max-width: 520px;
+    min-height: 95vh;
+    margin: auto;
+    background: #fce4ec;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #bd7894;
+}
+
+.cabecera {
+    background: linear-gradient(135deg, #d63384, #f06292);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.icono {
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+
+.cabecera h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.cabecera p {
+    font-size: 15px;
+}
+
+.contenido {
+    padding: 22px 17px;
+}
+
+.tarjeta {
+    background: white;
+    padding: 22px 17px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 10px #e7a5bd;
+}
+
+h2 {
+    color: #c2185b;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.descripcion {
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 8px;
+}
+
+select {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e78aaf;
+    border-radius: 12px;
+    font-size: 16px;
+    background: #fff5f8;
+    color: #702343;
+}
+
+.boton {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 13px;
+    margin-top: 15px;
+    background: #d63384;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.boton:active {
+    transform: scale(.98);
+}
+
+.secundario {
+    background: #ad3970;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.pregunta {
+    font-size: 21px;
+    line-height: 1.5;
+    text-align: center;
+    margin: 20px 0;
+    color: #8e2450;
+}
+
+.opcion {
+    width: 100%;
+    background: #fff3f7;
+    border: 2px solid #edabc5;
+    padding: 16px 12px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    color: #702343;
+    font-size: 16px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.opcion.seleccionada {
+    background: #f5b2cc;
+    border-color: #c2185b;
+}
+
+.opcion:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.opcion.correcta {
+    background: #c8e6c9;
+    border-color: #388e3c;
+    color: #1b5e20;
+}
+
+.opcion.incorrecta {
+    background: #ffcdd2;
+    border-color: #c62828;
+    color: #b71c1c;
+}
+
+.mensaje {
+    text-align: center;
+    font-weight: bold;
+    font-size: 17px;
+    margin: 15px 0;
+    line-height: 1.5;
+}
+
+.progreso {
+    width: 100%;
+    height: 10px;
+    background: #f4c4d5;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.barra {
+    width: 0%;
+    height: 100%;
+    background: #c2185b;
+    transition: width .3s;
+}
+
+.resultado {
+    text-align: center;
+}
+
+.resultado .trofeo {
+    font-size: 75px;
+    margin: 15px;
+}
+
+.numero-final {
+    font-size: 38px;
+    font-weight: bold;
+    color: #d63384;
+    margin: 20px;
+}
+
+.oculto {
+    display: none !important;
+}
+
+.pie {
+    text-align: center;
+    padding: 20px;
+    color: #a3295e;
+    font-weight: bold;
+}
+
+@media(max-width: 380px) {
+    .cabecera h1 {
+        font-size: 23px;
+    }
+    .contenido {
+        padding: 15px 12px;
+    }
+    .pregunta {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="cabecera">
+        <div class="icono">📖</div>
+        <h1>PREGUNTAS BÍBLICAS</h1>
+        <p>Aprende la palabra de Dios ❤️</p>
+    </header>
+
+    <main class="contenido">
+
+        <!-- INICIO -->
+        <section id="inicio" class="tarjeta">
+            <h2>🌸 Bienvenido</h2>
+
+            <p class="descripcion">
+                Pon a prueba tus conocimientos de la Biblia.
+                Aprende, responde y descubre cuánto conoces
+                de la palabra de Dios.
+            </p>
+
+            <label for="categoria">Selecciona una categoría:</label>
+            <select id="categoria">
+                <option value="todos">Toda la Biblia</option>
+                <option value="antiguo">Antiguo Testamento</option>
+                <option value="nuevo">Nuevo Testamento</option>
+            </select>
+
+            <label for="dificultad">Selecciona la dificultad:</label>
+            <select id="dificultad">
+                <option value="todos">Todos los niveles</option>
+                <option value="facil">Fácil</option>
+                <option value="intermedio">Intermedio</option>
+                <option value="dificil">Difícil</option>
+            </select>
+
+            <button class="boton" onclick="comenzar()">
+                🌸 COMENZAR EXAMEN
+            </button>
+        </section>
+
+        <!-- JUEGO -->
+        <section id="juego" class="tarjeta oculto">
+
+            <div class="info">
+                <span id="contador">Pregunta 1</span>
+                <span id="puntos">Puntos: 0</span>
+            </div>
+
+            <div class="progreso">
+                <div class="barra" id="barra"></div>
+            </div>
+
+            <h2>Responde correctamente</h2>
+
+            <div class="pregunta" id="textoPregunta"></div>
+
+            <div id="listaOpciones"></div>
+
+            <div class="mensaje" id="mensaje"></div>
+
+            <button class="boton" id="btnComprobar"
+                    onclick="comprobar()">
+                COMPROBAR RESPUESTA
+            </button>
+
+            <button class="boton oculto" id="btnSiguiente"
+                    onclick="siguiente()">
+                SIGUIENTE PREGUNTA
+            </button>
+
+        </section>
+
+        <!-- RESULTADO -->
+        <section id="final" class="tarjeta resultado oculto">
+
+            <div class="trofeo">🏆</div>
+
+            <h2>¡Examen terminado!</h2>
+
+            <p>Tu resultado es:</p>
+
+            <div class="numero-final" id="nota"></div>
+
+            <p id="comentario"></p>
+
+            <button class="boton" onclick="volver()">
+                VOLVER AL INICIO
+            </button>
+
+            <button class="boton secundario" onclick="repetir()">
+                REPETIR EXAMEN
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer class="pie">
+        ❤️ Dios bendiga tu vida ❤️
+        <br>
+        Estudia la Biblia cada día
+    </footer>
+
+</div>
+
+<script>
+
+// BANCO DE PREGUNTAS
+
+const preguntas = [
+
+{
+categoria:"antiguo", nivel:"facil",
+pregunta:"¿Quién construyó el arca?",
+opciones:["Moisés","Noé","Abraham","David"],
+correcta:1
+},
+{
+categoria:"antiguo", nivel:"facil",
+pregunta:"¿Quién fue el primer hombre?",
+opciones:["Adán","Abel","Jacob","Noé"],
+correcta:0
+},
+{
+categoria:"antiguo", nivel:"facil",
+pregunta:"¿Quién derrotó al gigante Goliat?",
+opciones:["Saúl","Salomón","David","Josué"],
+correcta:2
+},
+{
+categoria:"antiguo", nivel:"facil",
+pregunta:"¿Quién recibió los diez mandamientos?",
+opciones:["José","Moisés","Elías","Isaías"],
+correcta:1
+},
+{
+categoria:"antiguo", nivel:"intermedio",
+pregunta:"¿Quién fue vendido por sus hermanos?",
+opciones:["Isaac","José","Aarón","Samuel"],
+correcta:1
+},
+{
+categoria:"antiguo", nivel:"intermedio",
+pregunta:"¿Cuántos días estuvo Jonás dentro del gran pez?",
+opciones:["Uno","Dos","Tres","Siete"],
+correcta:2
+},
+{
+categoria:"antiguo", nivel:"intermedio",
+pregunta:"¿Quién fue el hombre más fuerte mencionado en la Biblia?",
+opciones:["Sansón","David","Gedeón","Saúl"],
+correcta:0
+},
+{
+categoria:"antiguo", nivel:"dificil",
+pregunta:"¿Quién fue el padre de Matusalén?",
+opciones:["Noé","Enoc","Lamec","Adán"],
+correcta:1
+},
+{
+categoria:"antiguo", nivel:"dificil",
+pregunta:"¿Qué rey pidió sabiduría a Dios?",
+opciones:["David","Saúl","Salomón","Ezequías"],
+correcta:2
+},
+{
+categoria:"antiguo", nivel:"dificil",
+pregunta:"¿Qué profeta confrontó a los profetas de Baal en el monte Carmelo?",
+opciones:["Eliseo","Elías","Isaías","Jeremías"],
+correcta:1
+},
+{
+categoria:"nuevo", nivel:"facil",
+pregunta:"¿Dónde nació Jesús?",
+opciones:["Nazaret","Jerusalén","Belén","Egipto"],
+correcta:2
+},
+{
+categoria:"nuevo", nivel:"facil",
+pregunta:"¿Quién bautizó a Jesús?",
+opciones:["Pedro","Juan el Bautista","Pablo","Andrés"],
+correcta:1
+},
+{
+categoria:"nuevo", nivel:"facil",
+pregunta:"¿Cuántos discípulos escogió Jesús?",
+opciones:["10","7","12","15"],
+correcta:2
+},
+{
+categoria:"nuevo", nivel:"facil",
+pregunta:"¿Quién traicionó a Jesús?",
+opciones:["Pedro","Judas Iscariote","Juan","Tomás"],
+correcta:1
+},
+{
+categoria:"nuevo", nivel:"intermedio",
+pregunta:"¿Quién negó a Jesús tres veces?",
+opciones:["Pedro","Pablo","Mateo","Felipe"],
+correcta:0
+},
+{
+categoria:"nuevo", nivel:"intermedio",
+pregunta:"¿Cuál fue el primer milagro de Jesús según el Evangelio de Juan?",
+opciones:["Sanar a un ciego","Caminar sobre el agua","Convertir el agua en vino","Resucitar a Lázaro"],
+correcta:2
+},
+{
+categoria:"nuevo", nivel:"intermedio",
+pregunta:"¿Quién era el recaudador de impuestos que subió a un árbol para ver a Jesús?",
+opciones:["Mateo","Zaqueo","Nicodemo","Bartimeo"],
+correcta:1
+},
+{
+categoria:"nuevo", nivel:"dificil",
+pregunta:"¿Quién fue el primer mártir cristiano mencionado en Hechos?",
+opciones:["Esteban","Santiago","Pedro","Pablo"],
+correcta:0
+},
+{
+categoria:"nuevo", nivel:"dificil",
+pregunta:"¿En qué isla recibió Juan la revelación del Apocalipsis?",
+opciones:["Creta","Chipre","Patmos","Malta"],
+correcta:2
+},
+{
+categoria:"nuevo", nivel:"dificil",
+pregunta:"¿Quién acompañó a Pablo en su primer viaje misionero?",
+opciones:["Lucas","Bernabé","Timoteo","Silas"],
+correcta:1
+}
+
+];
+
+let lista = [];
+let indice = 0;
+let puntaje = 0;
+let seleccion = null;
+let contestada = false;
+let categoriaActual = "todos";
+let dificultadActual = "todos";
+
+function comenzar() {
+
+    categoriaActual = document.getElementById("categoria").value;
+    dificultadActual = document.getElementById("dificultad").value;
+
+    lista = preguntas.filter(p => {
+        const categoriaOK =
+            categoriaActual === "todos" ||
+            p.categoria === categoriaActual;
+
+        const dificultadOK =
+            dificultadActual === "todos" ||
+            p.nivel === dificultadActual;
+
+        return categoriaOK && dificultadOK;
+    });
+
+    if (lista.length === 0) {
+        alert("No hay preguntas disponibles.");
+        return;
+    }
+
+    lista = [...lista].sort(() => Math.random() - 0.5);
+
+    indice = 0;
+    puntaje = 0;
+
+    document.getElementById("inicio").classList.add("oculto");
+    document.getElementById("final").classList.add("oculto");
+    document.getElementById("juego").classList.remove("oculto");
+
+    mostrarPregunta();
+}
+
+function mostrarPregunta() {
+
+    seleccion = null;
+    contestada = false;
+
+    const p = lista[indice];
+
+    document.getElementById("contador").textContent =
+        "Pregunta " + (indice + 1) + " de " + lista.length;
+
+    document.getElementById("puntos").textContent =
+        "Puntos: " + puntaje;
+
+    document.getElementById("barra").style.width =
+        (indice / lista.length * 100) + "%";
+
+    document.getElementById("textoPregunta").textContent =
+        p.pregunta;
+
+    document.getElementById("mensaje").textContent = "";
+
+    const contenedor = document.getElementById("listaOpciones");
+    contenedor.innerHTML = "";
+
+    p.opciones.forEach((opcion, i) => {
+
+        const boton = document.createElement("button");
+
+        boton.className = "opcion";
+        boton.textContent = String.fromCharCode(65+i) + ". " + opcion;
+
+        boton.onclick = () => seleccionar(i, boton);
+
+        contenedor.appendChild(boton);
+
+    });
+
+    document.getElementById("btnComprobar").classList.remove("oculto");
+    document.getElementById("btnSiguiente").classList.add("oculto");
+}
+
+function seleccionar(numero, boton) {
+
+    if (contestada) return;
+
+    seleccion = numero;
+
+    document.querySelectorAll(".opcion").forEach(b => {
+        b.classList.remove("seleccionada");
+    });
+
+    boton.classList.add("seleccionada");
+}
+
+function comprobar() {
+
+    if (seleccion === null) {
+        alert("Por favor selecciona una respuesta.");
+        return;
+    }
+
+    if (contestada) return;
+
+    contestada = true;
+
+    const correcta = lista[indice].correcta;
+    const botones = document.querySelectorAll(".opcion");
+    const mensaje = document.getElementById("mensaje");
+
+    botones.forEach((b, i) => {
+        b.disabled = true;
+
+        if (i === correcta) {
+            b.classList.add("correcta");
+        }
+
+        if (i === seleccion && i !== correcta) {
+            b.classList.add("incorrecta");
+        }
+    });
+
+    if (seleccion === correcta) {
+
+        puntaje++;
+
+        mensaje.textContent = "¡MUY BIEN! RESPUESTA CORRECTA ❤️";
+        mensaje.style.color = "#25833a";
+
+    } else {
+
+        mensaje.textContent =
+            "Respuesta incorrecta. La correcta es: " +
+            lista[indice].opciones[correcta];
+
+        mensaje.style.color = "#c62828";
+    }
+
+    document.getElementById("puntos").textContent =
+        "Puntos: " + puntaje;
+
+    document.getElementById("btnComprobar").classList.add("oculto");
+    document.getElementById("btnSiguiente").classList.remove("oculto");
+}
+
+function siguiente() {
+
+    indice++;
+
+    if (indice < lista.length) {
+        mostrarPregunta();
+    } else {
+        terminar();
+    }
+}
+
+function terminar() {
+
+    document.getElementById("juego").classList.add("oculto");
+    document.getElementById("final").classList.remove("oculto");
+
+    document.getElementById("barra").style.width = "100%";
+
+    document.getElementById("nota").textContent =
+        puntaje + " / " + lista.length;
+
+    let porcentaje = (puntaje / lista.length) * 100;
+
+    let comentario = "";
+
+    if (porcentaje === 100) {
+        comentario = "¡Excelente! Has respondido todas correctamente. 🏆";
+    } else if (porcentaje >= 70) {
+        comentario = "¡Muy bien! Conoces bastante la palabra de Dios. 🌸";
+    } else if (porcentaje >= 50) {
+        comentario = "¡Buen esfuerzo! Sigue estudiando la Biblia. ❤️";
+    } else {
+        comentario = "Sigue aprendiendo. Cada día puedes mejorar. 📖";
+    }
+
+    document.getElementById("comentario").textContent = comentario;
+}
+
+function volver() {
+
+    document.getElementById("final").classList.add("oculto");
+    document.getElementById("juego").classList.add("oculto");
+    document.getElementById("inicio").classList.remove("oculto");
+}
+
+function repetir() {
+    comenzar();
+}
+
+</script>
+
+</body>
+</html>
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
